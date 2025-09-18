@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Novora - Notes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #00e6e6;
+    }
+
+    header p {
+      color: #bbb;
+    }
+
+    .note-input {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    textarea {
+      width: 100%;
+      max-width: 500px;
+      height: 100px;
+      border-radius: 10px;
+      border: none;
+      padding: 15px;
+      font-size: 1rem;
+      resize: none;
+      outline: none;
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #00e6e6;
+      color: #000;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #00b3b3;
+    }
+
+    .nav-btns {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Novora Notes</h1>
+    <p>Write, Save & Organize Your Thoughts ✨</p>
+  </header>
+
+  <!-- كتابة النوت -->
+  <div class="note-input">
+    <textarea id="noteText" placeholder="Write your note here..."></textarea><br>
+    <button class="btn" onclick="addNote()">Add Note</button>
+  </div>
+
+  <!-- زرار Saved Notes -->
+  <div class="nav-btns">
+    <a href="C:\Users\Mazen\Desktop\Novora\SavedNotes.Html" class="btn">📒 Saved Notes</a>
+  </div>
+
+  <script>
+    function addNote() {
+      const text = document.getElementById('noteText').value.trim();
+      if (text === "") return;
+
+      let notes = JSON.parse(localStorage.getItem("novoraNotes")) || [];
+      notes.push(text);
+      localStorage.setItem("novoraNotes", JSON.stringify(notes));
+
+      document.getElementById('noteText').value = "";
+      alert("✅ Note Saved! Check it in Saved Notes page.");
+    }
+  </script>
+</body>
+</html>
